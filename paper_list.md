@@ -6939,3 +6939,38 @@
 
 - **Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration** `[VLM]` — [2611.32993](https://arxiv.org/abs/2611.32993) | [GitHub](https://github.com/juntaoJianggavin/Radev)
   > 从体积 CT 做出结构化临床决策需要解剖学定位与校准的置信度，但现有 3D 医疗多模态模型存在解码未校准与捷径依赖。本文提出决策原生模型 Radev：冻结 3D 编码器提取器官级特征，由查询在预测解剖边界内动态选取 2D 切片特征，语言骨干单次前向即估计候选概率；并提出反事实校准训练校准置信度。在自建 CT-Verdict 基准上，决策准确率与置信度校准均显著超越现有方法。
+
+## 2026年11月30日
+
+- **BaseRSI: Recursive Self-Improvement of a Base Vision-Language Model via Training-Free Harness Internalization** `[无需训练]` `[VLM]` — [2611.24578](https://arxiv.org/abs/2611.24578) | [GitHub](https://github.com/beita6969/BaseRSI)
+  > 提出 BaseRSI，基础视觉语言模型递归自我改进的新范式「递归 Harness 内化」：基座模型先改进自身提示与工具外壳，再通过免训练编辑将外壳增益逐轮写回权重。核心机制 ReGap 用外壳在每层 Transformer 块产生的激活差监督该块更新，ReKey 将信号回归写入少量键值神经元。在十个视觉推理基准上持续提升基座 VLM 的分布内与留出性能。
+
+- **LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model** `[RL]` `[VLM]` — [2611.37375](https://arxiv.org/abs/2611.37375) | [GitHub](https://github.com/LightDecision/lightdecision-1)
+  > 提出 LightDecision-1 系列 4B/27B 开放词表多模态 System-1 决策模型，单次前向即对可变数量自然语言选项输出概率分布。各选项在共享多模态状态的独立分支编码，排列等变注意力保证顺序不变；后训练先 SFT 再用 RL 校准。27B 模型在 GameWorld 达 41.33% 进度、EmbodiedBench 达 48.67% 成功率，延迟亚秒级。
+
+- **Agent Learning from Single-Feedback Deployment Experience** `[RL]` — [2611.35765](https://arxiv.org/abs/2611.35765) | [GitHub](https://github.com/trxcc/SRE)
+  > 研究小模型智能体部署后如何从单次反馈经验中持续学习，构建可执行测试床 DEAL。发现单轨迹强化学习存在探索瓶颈：单次评估可能遗漏更优行为。提出 Self-Rewarded Exploration（SRE），从隔离任务快照扩展额外轨迹，以真实反馈为锚分配自奖励，并给出扩展收益超过自奖励误差的理论条件。在 Gemma4-E4B-IT 与 Qwen3.5-9B 上提升部署期性能与泛化能力。
+
+- **DMTP: A Better First Token for Block Drafting via MTP** — [2611.37561](https://arxiv.org/abs/2611.37561) | [GitHub](https://github.com/Sylvan820/sglang-dmtp)
+  > 提出 DMTP 协同投机解码框架，解决块草稿首 token 被拒导致整块作废的问题：由原生 MTP 模块提出每块首 token，经轻量残差将其隐状态注入 DFlash，再并行生成剩余续写，兼顾 MTP 的首 token 精度与并行草稿效率。在 Qwen3.6-27B、35B-A3B、120B 上，接受长度较 DFlash2 最高提升 35.64%，服务吞吐提升 17.10%~23.75%。
+
+- **GUI-JEV: Grounded Action Selection for Fast GUI Automation** `[VLM]` — [2611.35786](https://arxiv.org/abs/2611.35786) | [GitHub](https://github.com/XD111ds/GUI-JEV-REPO)
+  > 提出 GUI-JEV，将免输入 GUI 操作转化为单次前向接地决策：共享视觉指针加 patch 内偏移细化定位截图目标，专用预测头直接输出 1~4 个可执行动作块，免显式推理，大幅降低延迟。配套回放验证数据飞轮与 129 任务的 OSWorld-JEV 基准。基于 Qwen3.5-35B-A3B，OSWorld-JEV 以 1.65 秒/步达 48.84%，较 Qwen-CUA 提速 4.3 倍。
+
+- **Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling** `[无需训练]` `[扩散模型]` — [2611.30728](https://arxiv.org/abs/2611.30728) | [GitHub](https://github.com/duanhuiran/Decide-then-Render)
+  > 研究少步采样器破坏文生图 flow 模型种子保真度的问题，归因于采样初期高噪声阶段的粗结构决策偏差。提出免训练采样器 Decide-then-Render：先低分辨率少量步数决定构图，再用种子自身噪声重建全分辨率状态渲染细节。在 4 个大模型上比 50 步参考快 11~25 倍且更贴近参考；FLUX.1-dev 用户研究 86% 成对试验更优，可迁移至视频与蒸馏模型。
+
+- **Measuring Answer-Gate Selection in Multimodal Self-Training: Held-Out Accuracy on Generated Counting Tasks** `[VLM]` — [2611.35051](https://arxiv.org/abs/2611.35051) | [GitHub](https://github.com/MENGZHEGENG/vision-agent-interventional-audit)
+  > 针对多模态自训练中「模型生成答案可能把错误变成监督」的问题，系统研究准入闸门的测量：固定提议器、学习器与 48 样本预算，在两个程序生成计数任务上比较六种准入规则。发现能拒绝错误答案的闸门并不必然带来更好更新，闸门质量与更新效用是独立度量；用程序目标替换提议目标最高带来 +18.4% 留出精度差异。主张准入、目标精度与更新效用应分开测量。
+
+- **PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090** `[RL]` — [2611.37942](https://arxiv.org/abs/2611.37942) | [GitHub](https://github.com/dualverse-ai/pocketrl)
+  > 提出 PocketRL，低成本内存高效的 RLVR 训练框架，单张 RTX 5090 训 7B、四张训 27B，无需 CPU offload。ActGRA 将每层梯度与优化器状态投影到由输入激活 QR 分解拟合的小基上，比随机投影保留更多梯度；16 位权重外加半字节记录舍入误差防止小更新丢失。7B 训练内存降 84%，单卡 8 小时、4.71 美元即可训出有竞争力的模型，成本不足同类 9%。
+
+- **G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning** `[RL]` — [2611.36935](https://arxiv.org/abs/2611.36935) | [GitHub](https://github.com/XMUDeepLIT/G-Skill)
+  > 提出 G-Skill，图接地的技能演化框架，将智能体经验表示为持久的任务特定状态转移图而非孤立技能。利用 rollout 间共享状态，无需额外 LLM 生成即导出任务级与步骤级双粒度技能；新 rollout 持续扩展图，原地细化任务流程与状态级经验并检索指导策略学习，实现技能与策略共进化。在 ALFWorld 与 WebShop、两个模型家族上超越现有技能类基线。
+
+- **VASP: Visual-anchored Agent for Scientific Poster Generation** `[API]` — [2611.36048](https://arxiv.org/abs/2611.36048) | [GitHub](https://github.com/WTHH031230/VASP)
+  > 提出 VASP，视觉优先的科学海报生成智能体框架。视觉中心锚定以关键图表证据为布局基础，按科学角色分配空间并组织论点；语义-几何解耦将解读与设计交给 LLM、几何计算与约束检查交给程序，支持完整证据提取与迭代精修。在 100 篇论文评测集上视觉呈现得分 94.3（最强基线 88.1），图形提取 mAP 94.3，可打包为 Claude Code/Codex 等 Agent Skills 使用。
+
+- **Steering Automated Scientific Discovery via Audited Epistemic Exploration** `[API]` — [2611.25214](https://arxiv.org/abs/2611.25214) | [GitHub](https://github.com/tianyi-lab/EpiCompass)
+  > 提出 EpiCompass，即插即用的科学发现智能体脚手架，用认识树显式维护假设、证据、信念与修正。每次实验后进行信念更新（对照证据重估假设）与探索更新（将冲突转为显式方向），按预期认识增益选择假设，作答前对照完整认识树自验证。组件复用智能体自身骨干，不改参数与预算。在三个科学发现基准、三种 LLM 骨干上一致超越基线，减少无依据声明与信念不修正错误。
