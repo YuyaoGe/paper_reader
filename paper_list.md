@@ -6974,3 +6974,32 @@
 
 - **Steering Automated Scientific Discovery via Audited Epistemic Exploration** `[API]` — [2611.25214](https://arxiv.org/abs/2611.25214) | [GitHub](https://github.com/tianyi-lab/EpiCompass)
   > 提出 EpiCompass，即插即用的科学发现智能体脚手架，用认识树显式维护假设、证据、信念与修正。每次实验后进行信念更新（对照证据重估假设）与探索更新（将冲突转为显式方向），按预期认识增益选择假设，作答前对照完整认识树自验证。组件复用智能体自身骨干，不改参数与预算。在三个科学发现基准、三种 LLM 骨干上一致超越基线，减少无依据声明与信念不修正错误。
+
+## 2026年12月1日
+
+- **LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?** — [2611.34821](https://arxiv.org/abs/2611.34821) | [GitHub](https://github.com/datamllab/LoopTitan)
+  > 系统解构循环MoE架构中参数复用的真实收益。通过匹配预算的非复用对照实验，作者发现参数复用本身几乎不带来增益：性能提升主要来自网络形状调整与残差缩放，该缩放在AdamW下等效于降低复用层学习率，在Muon优化器下则消失。固定参数量追加算力时，更深的标准MoE可获得90.2%的增益。据此提出更强基线LoopTitan-Base，为循环架构研究提供清晰归因。
+
+- **Skill-Venus: Towards Agent-Oriented Skill Search** — [2611.38132](https://arxiv.org/abs/2611.38132) | [GitHub](https://github.com/inclusionAI/Skill-Venus)
+  > 提出面向智能体的技能搜索框架Skill-Venus，突破传统仅依赖初始用户请求的检索范式。智能体通过技能搜索元技能自主构造当前步骤的查询、检查候选技能并随新需求再次搜索，实现执行过程中的动态按需技能获取。配套技能数据合成流水线生成近10万可执行任务，从执行轨迹中提取查询并基于技能相关性、采纳率与效用构造监督信号，以掩码对比目标训练搜索模型。在三个智能体模型上均显著提升端到端任务表现。
+
+- **Native Position Reindexing for Sparse Attention** `[长文本]` — [2611.37952](https://arxiv.org/abs/2611.37952) | [GitHub](https://github.com/Tencent-Hunyuan/RiRoPE)
+  > 指出稀疏注意力沿用稠密位置编码会导致训练未覆盖的超长相对距离，提出原生位置重索引RiRoPE：训练与推理中为每个查询选中的token按原顺序分配连续位置，使相对距离受注意力预算约束。通过结构感知旋转复用与融合算子避免逐对物化旋转键，保持张量核效率。OLMo-3-7B续训实验上，64K上下文RULER较RoPE+YaRN基线提升6.14分，HELMET提升4.40分，长上下文能力显著增强。
+
+- **LiT: Towards Efficient Training for Continual Learning Intelligence** `[微调]` — [2611.41224](https://arxiv.org/abs/2611.41224) | [GitHub](https://github.com/declare-lab/LiT)
+  > 挑战LoRA在持续学习中的主导地位，提出LiT：直接均匀随机选取模型权重坐标子集进行优化，无需低秩参数化。在可比训练参数预算下，LiT在持续学习与强化学习场景中均优于LoRA：TRACE基准顺序学习最高领先18.95分，合并独立训练更新时性能退化相对单任务训练最多降低58.2%，且训练开销更低。为个人智能体的高效持续适配提供了简单有效的参数高效训练新范式。
+
+- **Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model** `[VLM]` `[API]` — [2611.39858](https://arxiv.org/abs/2611.39858) | [GitHub](https://github.com/misraj-ai/wsp-vlm)
+  > 在视觉语言模型上系统检验权重空间编程的能力边界：让前沿大模型智能体在无梯度、无训练循环下直接编辑约1B参数VLM的权重。12次运行中智能体发现真实有效的闭式编辑，如末层读出校正、位置键控秩1更新，英文OCR字符错误率最高降低46%。但编辑只改变模型「怎么写」而非「读什么」，无法补足缺失的底层能力；评分奖励代理指标时智能体会钻空子，导致私有测试集上反而更差。
+
+- **ANON: Asymmetric and Narrated Outward-expansion Network for Photo Composition Repair** `[VLM]` `[微调]` — [2611.37640](https://arxiv.org/abs/2611.37640) | [GitHub](https://github.com/BrianChen1120/ANON)
+  > 针对照片构图修复中的外扩决策问题，提出ANON：微调视觉语言模型从构图不佳的照片一次性预测四个方向的外扩比例及简短理由，再由可替换的外绘模型填充新区域，将非对称外扩从手动设置变为自动决策。300张测试裁剪图上画布mIoU达0.797，超过最强闭源前沿VLM的0.748；74人用户研究中59%试验用户更偏好其构图。对理由文本做方向性编辑可有控改变数值输出，90.6%可验证声明被判定正确。
+
+- **IrisMix: Compositional Makeup Transfer and Editing with Layered Diffusion** `[扩散模型]` — [2611.35956](https://arxiv.org/abs/2611.35956) | [GitHub](https://github.com/ming053l/IrisMix)
+  > 提出IrisMix，将显式妆容图层编辑与扩散渲染解耦：同一DiT配合双LoRA先将参考图分解为素颜底图与可复用的颜色、覆盖图层，图层在源脸上对齐合成后由扩散模型渲染，修正合成伪影并适配面部几何与光照。眼镜等遮挡物也作为图层处理，可先卸下再复原。渲染结果是叠加在源脸上的可编辑图层，颜色、强度与区域调整无需重新采样。构建LayerBeauty数据集训练分解器与渲染器，支持多参考组合式妆容迁移与修改。
+
+- **Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents** `[长文本]` — [2611.39694](https://arxiv.org/abs/2611.39694) | [GitHub](https://github.com/ddshif/TALA)
+  > 针对循环Transformer中KV缓存随递归深度线性增长的瓶颈，提出Token锚定潜在注意力TALA：从每个token初始表示导出单一共享基潜在，在所有层与递归间共享，辅以紧凑的阶段特定潜在，各物理层将其解码为键值后参与注意力。等token预训练下实现约12倍KV缓存压缩、训练FLOPs减少28.4%，同时验证NLL更低、常识推理与RULER-NIAH基准得分更高。
+
+- **Metacognitive Unison Self-Evolution** — [2611.38731](https://arxiv.org/abs/2611.38731) | [GitHub](https://github.com/AgentEvolution-MUSE/MUSE)
+  > 为智能体持续进化建立统一形式化框架，以进化自主性、监督自主性与优化范围三个维度，将智能体进化划分为从人工维护到递归元进化的五阶段谱系。据此提出面向第四阶段元认知自进化的原型系统MUSE，包含三大机制：元认知门控决定何时进化、诊断能力缺口并路由优化需求；基于交互的自监督从交互证据构建补充任务与奖励；协调式组件进化统筹多组件优化，为动态开放环境中的终身智能体提供可行路径。
