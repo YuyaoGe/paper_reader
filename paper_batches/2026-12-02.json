@@ -1,0 +1,114 @@
+[
+  {
+    "date": "2026-12-02",
+    "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+    "arxiv_id": "2612.02442",
+    "github": "https://github.com/microsoft/FreeHand",
+    "abstract": "提出 agent harness Freehand，主张「苦涩教训」已降临 agent 脚手架：主流 harness 预先替模型决定提示、工具与压缩策略，对前沿模型反成牢笼。Freehand 只给模型 shell、自有记忆与用量计量，其余全由模型自主决定。在五个领域三个模型家族上，11 项设置均超越 Codex、Claude Code 等官方 harness，平均高 5.1 分、成本降 49%。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "EnvOpt: Closed-Loop Environment Optimization for Agent Post-Training",
+    "arxiv_id": "2611.41901",
+    "github": "https://github.com/microsoft/EnvOpt",
+    "abstract": "面向工具使用 agent 的后训练，提出闭环环境优化框架 EnvOpt。针对递归自我改进中「行为—意图—环境—效果」链条易断裂的问题，以可追踪训练目标组织环境演化：行为图谱暴露重复模式，迭代构建忠实实现训练目标，目标条件化上下文精炼促进反馈积累，将环境生成变为随模型自适应的闭环数据改进流程，实验验证了对 agent 后训练的显著提升。",
+    "tags": ["RL"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback",
+    "arxiv_id": "2612.02431",
+    "github": "https://github.com/microsoft/EvalOpt",
+    "abstract": "针对开放式任务评估难以对齐人类偏好的问题，提出 EvalOpt：在基座模型权重不变的情况下，从人类反馈中演化评估器。方法结合基于分歧的偏好挖掘与深度优先的评估器演化，失败候选用于指导修订而不替换验证集最优评估器。在 19 个领域取得 69.6% 留出决定性对准确率，相同反馈与搜索预算下超过初始评估器与最强基线 GEPA 8.0 和 5.5 个百分点。",
+    "tags": ["无需训练"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+    "arxiv_id": "2612.02084",
+    "github": "https://github.com/InternLM/Sage-Interaction",
+    "abstract": "提出全双工交互 omni 模型 Sage-Interaction，结合实时全双工通信与异步后台执行的 agentic 任务委派。训练上用角色扮演多智能体系统从真实场景生成交互数据，并设计适应音频稠密、视频稀疏的非对称监督目标；推理时前端持续与用户交互，将长时任务委派后端。FD-Bench V1.5 以 80.73 分和 1.29 秒轮次延迟达 SOTA，流式视频理解领先开源模型。",
+    "tags": ["微调", "VLM"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+    "arxiv_id": "2612.02356",
+    "github": "https://github.com/uni-medical/Sage-Med-Harness",
+    "abstract": "提出开放框架 Sage-Med-Harness，通过统一组件生态与协同演化组合器按需构建医疗 agent。生态标准化超 10000 个医疗组件并审计安全性，以关系图链接依赖与替代项；组合器按任务查询图谱组装候选 agent，独立评估器评审试运行并指导修订，验证后配置回流复用。在癌症靶点、临床试验、病毒基因组、临床诊断、数字病理五个案例中超越 74 个基础模型逐排名最优结果。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning",
+    "arxiv_id": "2611.39353",
+    "github": "https://github.com/Sammy20207109/LIFE-VLR",
+    "abstract": "系统审视视觉隐式推理中隐状态的形成、演化与读出三阶段。发现：解码器较早层视觉对齐更强，优于默认末层作状态来源；跨步状态变化非必需，保持视觉聚焦即可提准；任务信息留存于隐状态却未被答案预测充分利用。据此提出统一训练流程，结合视觉对齐层选择、视觉子空间 grounding 与分阶段课程，在九个基准、两种框架上取得稳定提升。",
+    "tags": ["VLM"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+    "arxiv_id": "2612.00577",
+    "github": "https://github.com/GasolSun36/OPSE",
+    "abstract": "提出零数据 on-policy 自演化方法 OPSE：模型同时充当出题者与解题者，围绕易忽视的策略编写问题，策略写入仅教师可见的提示。出题者 GRPO 奖励与提示引起的师生分歧挂钩，且须保持多数答案并提高完成率；每轮在分歧最低的问题-提示对上蒸馏，更新学生进入下一轮。三个模型家族、四个竞赛数学基准上，一轮提升 1.5~3.3 分，Qwen3-4B 三轮从 55.7% 升至 62.6%。",
+    "tags": ["RL"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "LegoReview: Scaling Code Review Data with Verification from Pull Request Histories",
+    "arxiv_id": "2612.00862",
+    "github": "https://github.com/LegoX/LegoReview",
+    "abstract": "指出 PR 历史提供隐式验证信号——讨论与代码修订揭示哪些评审意见被接受或驳回。LegoReview 从已合并 PR 重建代码快照，构造可验证评审任务并验证训练轨迹，从 55.6 万 PR 构建 16.8 万任务与 6 万条验证轨迹，覆盖 8 种语言。仅用 1k 条轨迹微调 Qwen3.5-35B-A3B-Base，F1 从 5.7 升至 43.1，60k 达 56.1，收益可迁移至编码任务。",
+    "tags": ["微调"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Visual In-Context Reinforcement Learning with General-Purpose Pretrained Regressors",
+    "arxiv_id": "2612.01153",
+    "github": "https://github.com/Fir-lat/VIMC",
+    "abstract": "提出视觉上下文强化学习基线 VIMC：无需领域特定预训练或价值更新打标，直接以完整回合的 Monte Carlo 回报为标签，让通用预训练回归器以 FIFO 缓冲中的历史交互为上下文学习视觉策略。进一步发现重复观测会挤占稀有样本，据此提出优先级上下文筛选 VIMC-Pro，以可忽略开销保留多样高信息量转移，在高维视觉任务上验证有效。",
+    "tags": ["RL"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "InsightPro: Condensed Domain Knowledge as a First Step toward Autonomous Research",
+    "arxiv_id": "2611.40962",
+    "github": "https://github.com/Einsia/InsightPro",
+    "abstract": "面向自动化科研选题，提出文献知识库 InsightPro：将 AI 研究综合为紧凑的洞察与问题并链接支撑论文，使 agent 在构思前访问领域积累知识，引导选题、连接洞察、构建机制并对照已有工作检验贡献。在 38 个领域、5 个生成模型上，基于该库的单/多智能体 prompting 工作流在贡献、重要性、新颖性上领先研究构思基线，严谨性与提案质量居第一梯队。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Agent2Figure: Evidence-Grounded Scientific Figure Generation via Geometry Compilation to Editable Vectors",
+    "arxiv_id": "2612.02439",
+    "github": "https://github.com/Enderfga/Agent2Figure",
+    "abstract": "将科学方法图生成重构为「编译」过程：语言模型先生成 FigureSpec——类型化、证据接地、不含坐标的中间表示，描述元素、语义关系与分组约束；确定性几何编译器求解所有位置、锚点与正交路径，使对齐、不重叠、端口连接天然成立；几何检查器与视觉语言评审诊断残余问题后修补 FigureSpec 重新编译，产出内容忠实、几何正确的可编辑矢量图。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Self-Context: Graph-Based Context Self-Management for Long-Horizon Agents",
+    "arxiv_id": "2612.01681",
+    "github": "https://github.com/XMUDeepLIT/Self-Context",
+    "abstract": "提出图结构即插即用框架 Self-Context，置于 LLM 与原生 harness 之间，让模型自主接管上下文管理。图管理将探索尝试与发现记录在可编辑工作图中；历史管理通过 fold/unfold 将交互历史替换为摘要笔记并可按需还原，避免不可逆压缩与上下文污染。在三个长程 agent 任务上同时提升任务表现与交互效率，保持关键发现可用与探索连贯。",
+    "tags": ["MeM"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget",
+    "arxiv_id": "2612.00985",
+    "github": "https://github.com/onehumanbeing/esp32-iphone-agent",
+    "abstract": "提出 4B 单 pass 移动端 GUI grounding 模型 Manina-4B-HD-1.0，基于 Qwen3.5-4B，在每屏 1280 视觉 token 预算内单次前向完成点击定位。ScreenSpot-v2 移动端达 96.81%，图标定位错误较基座降 36.4%，超越 8B 基线 UI-Venus-1.5-8B；iOSWorld 133 个 iOS 任务纯视觉评测亦表现优异。",
+    "tags": ["VLM"]
+  },
+  {
+    "date": "2026-12-02",
+    "title": "Agentic Group Evolution For Frontier Scientific Discovery",
+    "arxiv_id": "2612.00750",
+    "github": "https://github.com/xingsixue123/Group-Evolution",
+    "abstract": "提出多智能体系统 Group Evolution，以「同行评审」推进前沿科学发现：agent 提出结果并互评，须通过机器检查与三名盲审 agent 检验，有证据的异议可阻止入库，通过者进入共享结果库。十个基于公开 API 模型的 agent 即在 TCSExam-Lite 排名第一，并以最优期望遗憾解决 SODA 2026 列出的对抗 bandit 开放问题，通过 Lean 内核检验。",
+    "tags": ["API"]
+  }
+]
