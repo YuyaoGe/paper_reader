@@ -7047,3 +7047,41 @@
 
 - **Agentic Group Evolution For Frontier Scientific Discovery** `[API]` — [2612.00750](https://arxiv.org/abs/2612.00750) | [GitHub](https://github.com/xingsixue123/Group-Evolution)
   > 提出多智能体系统 Group Evolution，以「同行评审」推进前沿科学发现：agent 提出结果并互评，须通过机器检查与三名盲审 agent 检验，有证据的异议可阻止入库，通过者进入共享结果库。十个基于公开 API 模型的 agent 即在 TCSExam-Lite 排名第一，并以最优期望遗憾解决 SODA 2026 列出的对抗 bandit 开放问题，通过 Lean 内核检验。
+
+## 2026年12月3日
+
+- **Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model** `[VLM]` — [2612.03216](https://arxiv.org/abs/2612.03216) | [GitHub](https://github.com/ernie-research/Beers)
+  > 提出端到端统一多模态模型 Beers，不依赖独立扩散骨干或 VAE，直接保留预训练 VLM 的原生视觉编码器与语言骨干，实现理解、生成、编辑的完全共享计算。通过维度瓶颈的门控细节残差通路和三块像素预测 Transformer 解决直接 RGB 预测难题，配合掩码图像重建与指令编辑的渐进式协同训练。在同规模 UMM 中取得 SOTA 生成性能，且几乎不损失理解能力。
+
+- **DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models** `[RL]` `[扩散模型]` — [2612.03900](https://arxiv.org/abs/2612.03900) | [GitHub](https://github.com/Tencent-TEXCH/DiffusionPOND)
+  > 提出面向少步扩散生成器的在线 RL 框架 DiffusionPOND，仅基于分布匹配、无需预训练教师、奖励梯度或显式策略似然。用黑盒奖励将 rollout 排序为正负分布，将在线分布与负分布的混合匹配到正目标。在 SD3.5-M-Turbo 四步生成上 7 项指标中 6 项领先少步基线；Wan2.1 文生视频 VBench 达 84.25，并扩展至 14B 与 33B 规模取得显著提升。
+
+- **WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation** `[VLM]` — [2612.01618](https://arxiv.org/abs/2612.01618) | [GitHub](https://github.com/WeChatCV/WeGen2)
+  > 提出原生统一多模态创作基础模型 WeGen2，支持文本、图像及其上下文的理解与生成。核心为非对称混合 Transformer（A-MoT），首次将 attention residual 结构引入 MoT，对理解与生成分支采用非对称注意力与专家设计，缓解任务冲突并提升模型容量；配合渐进式异构训练范式分阶段优化。总参数 61B、激活 7B，在 11 项生成/编辑基准上达到第一梯队性能。
+
+- **fwDiT: Boosting Diffusion Transformers with Cross-Step Feature Forwarding** `[扩散模型]` `[微调]` — [2612.02632](https://arxiv.org/abs/2612.02632) | [GitHub](https://github.com/DanielGilo/fwdit)
+  > 指出扩散 Transformer 采样中被忽视的瓶颈：相邻步仅通过低维样本空间通信。提出 fwDiT，将上一步深层特征经可训练投影器前馈至下一步输入，用 LoRA 适配器让冻结模型学会利用。约两轮微调即可将 SiT-XL/2 无引导 ImageNet FID 从 8.67 降至 1.74，超越 CFG 基线；半小时单卡微调即可减半 FID。
+
+- **JeVLM: System 1.5 Made Easy for VLMs** `[无需训练]` `[VLM]` — [2612.04177](https://arxiv.org/abs/2612.04177) | [GitHub](https://github.com/SuhZhang/JeVLM)
+  > 提出 JeVLM，无需额外训练或辅助模型，将单个冻结 VLM 变为 System 1.5 推理器：Pilot 模式快速决策何时思考、看哪些视觉证据，Jet 模式负责审慎推理与作答。两者闭环交互，Jet 的思维链反过来指导 Pilot 后续决策。在多个 VLM 骨干与视觉基准上媲美 System 2 CoT 与现有 System 1.5 方法，同时效率更高。
+
+- **VERVE: Verified Visual Search** `[RL]` `[VLM]` — [2612.00589](https://arxiv.org/abs/2612.00589) | [GitHub](https://github.com/ExplainableML/verve)
+  > 研究视觉搜索中的感知-幻觉权衡：现有方法提升目标定位却弱化对「目标不存在」的判别。构建 VERVE-MCQ 基准，将正查询与最小编辑的负查询配对，发现 SOTA 方法竟不如其基座模型。提出 VERVE-Train，基于 GRPO 训练模型验证而非假设目标存在，加入在线自验证奖励。训练后的 Qwen3.5-9B 超越 Gemini-3.7-Flash 13.8%，并在 6 个基准上降低幻觉。
+
+- **PaddleOCR-VL-1.8: Higher Accuracy, Faster Inference and Broader Language Coverage for Document Parsing** `[VLM]` — [2612.04209](https://arxiv.org/abs/2612.04209) | [GitHub](https://github.com/PaddlePaddle/PaddleOCR)
+  > PaddleOCR-VL 系列新版，延续两阶段设计与 0.9B 识别模型。新版版面模型 PP-DocLayoutV4 预测四边形框、估计页面几何校正并排序元素；识别数据围绕生僻字、民族文字、复杂表格公式重建。OmniDocBench v1.6 达 97.44 分、17 语种 MDPBench 91.02 分，均为参评模型最高；单卡 A100 每秒解析 4.34 页，为受测系统中最快。
+
+- **Game408: Deep Reasoning from Clues to Actions in Long-Horizon Narrative Game Worlds** `[RL]` `[微调]` — [2611.35460](https://arxiv.org/abs/2611.35460) | [GitHub](https://github.com/Jing-2237/Game408)
+  > 针对长程叙事推理游戏中推理与执行相互耦合、共享结果信号难以区分意图错误与执行失败的问题，构建 Game408 数据集，覆盖 54 个游戏、408 个检查点、超 2.4 万条人工推理与动作记录。提出 GameHunter：SFT 建立推理与动作生成，经动作自举的阶段式解耦聚焦执行，再在自主轨迹上局部蒸馏联合训练。在长程推理游戏的任务完成率与动作选择准确率上超越通用模型与现有游戏 agent。
+
+- **GameSWE: Evaluating Coding Agents in Live Game Runtimes** `[API]` — [2611.39516](https://arxiv.org/abs/2611.39516) | [GitHub](https://github.com/Touchstone-AI-Lab/Game-SWE)
+  > 提出 GameSWE 基准，从 12 款热门游戏的开源 mod 构建 150 个修复与构造任务，覆盖 5 种语言。提交代码被编译加载到真实游戏运行时，由 fail-to-pass/pass-to-pass 测试评判，无 mock、无 LLM 评审。7 个模型中最佳 agent 解决率 69.0%，70% 未解决尝试以 agent 自称完成为结局，失败集中于代码与宿主的边界。
+
+- **Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation** `[扩散模型]` — [2611.37479](https://arxiv.org/abs/2611.37479) | [GitHub](https://github.com/Brady-png/ParForce)
+  > 提出物理条件视频生成框架 ParForce，联合利用透视粒子状态与表面深度条件引导时空布局，以 3D 空间信息消解 2D 视觉条件的歧义，提供场景几何、深度顺序与遮挡关系线索。构建可扩展的合成视频-粒子-深度三元组提供对齐的运动与几何监督，并混入真实视频-深度对弥合合成到真实的域差，无需真实场景粒子标注。在三个视频生成骨干上验证有效性与泛化性，最高提升 74.4%。
+
+- **SAVERA: Bridging Frozen Vision and Language Models via Sparse Alignment and Visual Evidence Reuse** `[VLM]` `[微调]` — [2611.32828](https://arxiv.org/abs/2611.32828) | [GitHub](https://github.com/Jun-Shen04-Jia/SAVERA)
+  > 提出 SAVERA 框架，在共享稀疏空间中双向对齐冻结的视觉与语言模型，并通过提示引导的残差融合保留适配前后的视觉信息。包含三个模块：SPARE 用共享软门控稀疏编码表示原始视觉、适配视觉与文本特征；BEAM 在样本与神经元两级进行双向跨模态对齐；PRIVA 通过门控与注意力建模视觉-语言交互并残差融合互补信息。大量实验验证了该组合式多模态构建方法的有效性。
+
+- **Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug** `[API]` — [2612.02421](https://arxiv.org/abs/2612.02421) | [GitHub](https://github.com/xiaobo-coder/green-ci-swallowed-errors)
+  > 研究 coding agent 修 CI 时「警告消失但 bug 仍在」的陷阱：对文档要求异常必须传播的异常处理器，agent 在 22.5%~75% 的情况下清除警告却保留 bug，普通 CI 接受了 85.8% 的错误修复。在真实库与 7 个 agent（含 4 个前沿模型）上复现该现象。文档审查轮次与可执行契约见证可降低吞异常率，主张流水线直接测试文档化的错误路径。
