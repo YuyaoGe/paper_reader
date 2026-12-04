@@ -7085,3 +7085,53 @@
 
 - **Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug** `[API]` — [2612.02421](https://arxiv.org/abs/2612.02421) | [GitHub](https://github.com/xiaobo-coder/green-ci-swallowed-errors)
   > 研究 coding agent 修 CI 时「警告消失但 bug 仍在」的陷阱：对文档要求异常必须传播的异常处理器，agent 在 22.5%~75% 的情况下清除警告却保留 bug，普通 CI 接受了 85.8% 的错误修复。在真实库与 7 个 agent（含 4 个前沿模型）上复现该现象。文档审查轮次与可执行契约见证可降低吞异常率，主张流水线直接测试文档化的错误路径。
+
+## 2026年12月4日
+
+- **PuzzleMixEscape: Let Multimodal Large Language Models Explore, Think, and Act** `[VLM]` `[MeM]` — [2612.00725](https://arxiv.org/abs/2612.00725) | [GitHub](https://github.com/r1234chen/PuzzleMixEscape)
+  > 提出交互式3D密室逃脱基准PuzzleMixEscape，含94个关卡，考察多模态大模型主动探索、整合线索与行动的能力。实验揭示模型存在「知道却做不到」的鸿沟：线索集中时逃脱率达81.8%，但需广泛探索时骤降至9.1%。为此提出证据驱动的记忆架构CoordMem，将记忆整理与动作选择解耦，选择性呈现任务相关上下文使逃脱率提升4.2%。
+
+- **Recurloop Transformer: Superposition Across Depth and Tokens** — [2612.03907](https://arxiv.org/abs/2612.03907) | [GitHub](https://github.com/zgcagi/Recurloop)
+  > 探索固定参数量下LLM的效率极限，沿深度循环与跨token循环两个维度复用共享权重。针对朴素组合导致的token身份与历史信息表示冲突，提出Recurloop Transformer，结合门控RMS重缩放反馈、非对称双流复用与周期性多遍调度。在113M至1.3B规模上同算力下全面超越标准与循环基线，FLOP效率最高提升2.39倍，H100训练墙钟加速1.64~1.85倍。
+
+- **Grounded Policy Learning for Computer Use Agents** `[RL]` — [2612.04357](https://arxiv.org/abs/2612.04357) | [GitHub](https://github.com/yanghyeonseo/GPL)
+  > 针对计算机使用智能体（CUA）动作与当前屏幕不接地的问题，指出其根源在于模仿学习使智能体无需读屏即可预测动作。提出Grounded Policy Learning强化学习框架，通过构造反事实状态对——保持指令与历史动作不变，替换屏幕描述句子或截图界面元素——奖励与当前屏幕匹配的动作。同时提出CUASense基准衡量CUA的屏幕敏感度，显著提升动作 grounding 能力。
+
+- **Rethinking Active Perception with Passive VLMs** `[VLM]` `[无需训练]` — [2612.03306](https://arxiv.org/abs/2612.03306) | [GitHub](https://github.com/Leesangoh/rethinking-active-perception-code)
+  > 发现预训练VLM本身已具备主动探索能力，无需额外主动感知训练或外部探索策略。通过让模型陈述所需证据、预测动作将揭示的内容并审视观测结果来激发该能力，由冻结的VLM自主选择相机与交互指令并决定何时作答。在ESI-Bench 17个任务2420个问题上，Qwen3.8-27B达72.8%平均准确率，距oracle视角仅0.7个百分点，超越最强探索基线11.2分且动作更少。
+
+- **DR Tulu 2: Scaling Simulated Environments for Deep Research Agents** `[RL]` — [2612.02821](https://arxiv.org/abs/2612.02821) | [GitHub](https://github.com/allenai/dr-tulu2)
+  > 针对深度研究智能体长程RL训练中实时搜索API慢且贵的问题，提出DR-Anything框架，协同设计研究任务与模拟搜索环境：由智能体基于文档集合合成问题与验证器，并扩展本地检索语料。本地检索使搜索等待时间降低233倍，三个领域均无sim-to-real差距。完全在模拟环境训练的DR-Tulu2-4B在10个基准中的9个上刷新开源深度研究智能体SOTA，超越近10倍大的专用智能体。
+
+- **Compatible Multimodal Continual Learning Across Model Upgrades** `[VLM]` `[微调]` — [2612.05233](https://arxiv.org/abs/2612.05233) | [GitHub](https://github.com/marco-garosi/CoBe)
+  > 提出多模态持续学习新设定：基座模型在学习中途被替换且无历史任务数据。提出CoBe方法，在每任务学习完成时生成「任务遗赠」——网络检索图像、生成问题与模型回答，不存原始样本；替换时仅基于遗赠训练，无需旧模型或架构对应。在72种配置（3基准×8模型升级×3方法）中实现38次兼容替换（基线最多10次），并在61种情况下超越旧系统。
+
+- **CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning** `[RL]` `[VLM]` — [2611.40817](https://arxiv.org/abs/2611.40817) | [GitHub](https://github.com/Skywalker-yqz/CodingDINO)
+  > 提出统一的智能体强化学习框架CodingDINO，通过代码重建学习视觉表示：将图像与视频表示为可执行程序（SVG、HTML、Three.js、Blender等），以观测-渲染一致性为原则。统一harness执行渲染并返回视觉反馈，智能体经SFT与多轮RL学会编写、渲染、检视与修正代码，奖励由执行有效性与DINO特征一致性度量。在6个图/视频转代码基准上媲美前沿LLM，12项指标中10项第一。
+
+- **What and Where: Side-Decoupled Language-Image Pre-Training** `[VLM]` — [2612.02243](https://arxiv.org/abs/2612.02243) | [GitHub](https://github.com/hku-sail/SdLIP)
+  > 受生物视觉「what/where」双通路启发，提出SdLIP视觉基础模型，在单一编码器内将表示解耦为patch token与可学习composer token：composer经caption监督对齐语言，patch token与预训练SSL骨干空间对齐以保留空间信息。SdLIP深度估计与分割超越DINOv3，VQA持平SigLIP2，取得最佳整体空间智能。
+
+- **ZoomLynx: Learning to Zoom In on What Matters** `[VLM]` `[微调]` — [2611.40816](https://arxiv.org/abs/2611.40816) | [GitHub](https://github.com/Skywalker-yqz/ZoomLynx)
+  > 提出视觉推理智能体ZoomLynx，仅用单一缩放工具将证据获取组织为三个显式决策：何时检查、缩放到哪里、何时停止。构建数据流水线将真实工具交互转化为结构化训练轨迹，利用成功与失败观测监督选择性检查、纠错与停止，经选择性缩放训练与偏好优化学习观测策略。4B模型在ZoomBench与V*Bench上超过GPT-5.5与Gemini-3.1-pro。
+
+- **LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration** `[扩散模型]` `[无需训练]` — [2612.06318](https://arxiv.org/abs/2612.06318) | [GitHub](https://github.com/samynhn/LiteCa)
+  > 针对DiT特征缓存加速中缓存显存开销大的问题，提出免训练即插即用的LiteCa框架。发现AdaLN调制参数具有低秩结构，据此构建可调秩的紧凑缓存表示以适配不同显存预算，并引入测试时校正提升生成质量且不改变原预测方法。在近期DiT模型上，LiteCa相比模块级缓存减少90~99%缓存显存，同时提升推理速度与生成质量，达到SOTA。
+
+- **Probabilistic Transformers for Generative Models** `[扩散模型]` `[无需训练]` — [2612.05810](https://arxiv.org/abs/2612.05810) | [GitHub](https://github.com/Hleephilip/ProbFormer_public)
+  > 提出ProbFormer，无需额外训练即可在预训练生成式Transformer中显式表示并传播token级不确定性：每个token建模为以确定性表示为中心的Gaussian，方差刻画不确定性，并作为辅助状态解析地穿过预训练Transformer块。传播的不确定性支持图像精修、视频精修与图像多样化三种细粒度控制任务；高不确定性区域与可见伪影高度吻合。在SD3等模型上持续超越SOTA基线。
+
+- **Variable-size Discovery and Representation of Atomic Propositions** — [2612.04123](https://arxiv.org/abs/2612.04123) | [GitHub](https://github.com/SapienzaNLP/APE)
+  > 针对句向量将任意复杂度句子压缩为单向量、丢失命题结构的问题，提出原子命题嵌入APE：借鉴目标检测的slot机制，在编码器骨干上动态发现句子中的原子命题并编码为变长向量集合。在命题分解版WikiSplit上训练，无需任务微调即在PAWS-Wiki与SNLI上匹配或超越15倍大的句编码器；并提出命题级检索基准PropSearch，APE领先且优势随句子复杂度增长。
+
+- **Rethinking Text Simplification Evaluation as Preference Learning** — [2612.06254](https://arxiv.org/abs/2612.06254) | [GitHub](https://github.com/michelepapucci/simple-score)
+  > 将文本简化评测从预测绝对分数（人类评分、阅读等级等）重构为偏好学习问题，提出无参考的学习型指标SIMPLE Score，联合预测可解释的质量分数及其不确定性。在多个评测基准上，SIMPLE与人类判断的一致性优于既有指标，更好地捕捉人类对简洁性的感知，并能泛化到域外场景。
+
+- **Lumine 2: An Open Generalist Agent for Completing Full-Length AAA Games** `[VLM]` — [2612.02332](https://arxiv.org/abs/2612.02332) | [GitHub](https://github.com/LumineResearch/Lumine2)
+  > 提出开源通用智能体Lumine 2，从原始像素直接输出键鼠操作，实时通关完整3A游戏。采用24秒近期历史加数分钟情景记忆的双时间尺度记忆，配合SASH混合推理在单张RTX 5090上实时维持任意长会话。在134个游戏上万小时数据上训练，首次完整通关《赛博朋克2077》（23.7小时）等主线，并完成训练中从未见过的扩展剧情，分析表明瓶颈已从底层控制转向多模态记忆。
+
+- **From Intervention to Skill: Evolving Small--large Language Model Collaboration** `[无需训练]` — [2612.05100](https://arxiv.org/abs/2612.05100) | [GitHub](https://github.com/ModalityDance/I2S)
+  > 研究大小模型协作中如何让大模型干预的价值持续积累，提出Intervention-to-Skill（I2S）：将大模型介入的轨迹定位到请求协助的决策点，以环境反馈验证效果，提炼可复用的程序性残差沉淀为跨任务演化的技能，两个模型保持冻结。在ALFWorld、WebShop、ScienceWorld上较SkillGen最多提升27.1分，token消耗降低63.2%。
+
+- **Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning** `[RL]` `[VLM]` — [2611.40308](https://arxiv.org/abs/2611.40308) | [GitHub](https://github.com/Zhangzhen258/ViDeR)
+  > 针对共识式测试时RL无法区分「依赖视觉证据」与「依赖语言先验」的同答案回复，提出视觉依赖奖励ViDeR：利用回复推理token的注意力定位候选证据区域，仅遮挡这些区域后对比原始与遮挡图像下的token似然下降，度量回复对视觉证据的依赖程度并调制答案频率奖励。无需答案标签或区域标注，在8个基准、6个骨干上取得最佳测试时自适应效果。
