@@ -7135,3 +7135,35 @@
 
 - **Same Answer, Different Evidence: Visual Dependence Rewards for Test-Time Reinforcement Learning** `[RL]` `[VLM]` — [2611.40308](https://arxiv.org/abs/2611.40308) | [GitHub](https://github.com/Zhangzhen258/ViDeR)
   > 针对共识式测试时RL无法区分「依赖视觉证据」与「依赖语言先验」的同答案回复，提出视觉依赖奖励ViDeR：利用回复推理token的注意力定位候选证据区域，仅遮挡这些区域后对比原始与遮挡图像下的token似然下降，度量回复对视觉证据的依赖程度并调制答案频率奖励。无需答案标签或区域标注，在8个基准、6个骨干上取得最佳测试时自适应效果。
+
+## 2026年12月7日
+
+- **The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions** `[扩散模型]` — [2612.05783](https://arxiv.org/abs/2612.05783) | [GitHub](https://github.com/baojudezeze/DaRo)
+  > 提出扩散模型后训练方法DaRo（数据对齐Rollout分布匹配），不依赖教师分数或中间预测，仅用目标图像构造监督：将每步采样状态分布与加噪到同等水平的目标图像分布匹配，以冻结视觉编码器的特征能量距离鼓励模式覆盖，每次损失只更新产生该状态的步。在Qwen-Image、Z-Image、HunyuanImage-3.0上一致优于教师式与奖励式后训练基线，更贴近目标数据且多样性显著更好。
+
+- **NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems** `[API]` — [2612.06455](https://arxiv.org/abs/2612.06455) | [GitHub](https://github.com/NatureSwarm/NatureSwarm)
+  > 针对LLM多智能体中央协调器负载随规模增长且单点失效的问题，借鉴无领导动物群体协调机制。在最多1,024个智能体的三个测试床上测量中央协调极限：128架无人机救援中，小模型协调者仅救出41%受害者，而社会昆虫分工式响应阈值机制达79%。NatureSwarm按任务自适应组合这些机制，1,024架无人机时以小模型接近前沿模型协调者成绩、成本不足三分之一，环境动态时在32、64架规模下反超。
+
+- **Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models** `[无需训练]` — [2612.07331](https://arxiv.org/abs/2612.07331) | [GitHub](https://github.com/kkt94/suspicion-refusal)
+  > 揭示LLM拒绝越狱后对同一用户后续无害请求过度拒绝的机制：在八个开放权重模型中追踪到一条紧凑神经回路，模型从用户过往行为推断出「怀疑」表征，少数读取历史用户轮的注意力头驱动深层神经元将新请求推向拒绝方向。该怀疑同时是防御「分解式越狱」的关键方向，仅重置承载怀疑的子空间即可恢复无害回答并保留防御，实现移除过度拒绝成本而不丧失保护。
+
+- **The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open** `[无需训练]` — [2611.02509](https://arxiv.org/abs/2611.02509) | [GitHub](https://github.com/kkt94/balloon-effect)
+  > 研究从其他模型输出中学习的LLM如何获得输出从未提及的隐性特质，以及封禁表面token能否阻断传播。在两个压力测试、两个模型、六种输出格式和16种特质上逐一封锁特质出口：封禁并未移除特质，而是如捏气球般转移到格式仍允许的位置，称为气球效应。将该转移分解到单头与单神经元后，可在将特质写入输出的回路上切断它：修补该回路阻止了链条、大幅减少名称泄露并将传给学生的特质减半，随机修补同等数量头则无效果。
+
+- **ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents** `[API]` `[微调]` — [2612.03336](https://arxiv.org/abs/2612.03336) | [GitHub](https://github.com/LegoX/ProgramGen)
+  > 提出可扩展的长程开发环境构造管线ProgramGen，将真实仓库转化为带明确目标、可运行工作区和可靠评测的训练环境，支持正向实现与逆向重写两种模式，仅重新生成验证失败部分以控成本。仅用2,585条轨迹即将Qwen3.8-27B在NL2Repo上从39.3%提至46.6%、ProgramBench上从48.0%提至61.0%，并在SWE类基准上大幅泛化提升，全部开源。
+
+- **Probing Pretrained Image Generators for Universal Vision Tasks** `[扩散模型]` `[无需训练]` — [2612.04585](https://arxiv.org/abs/2612.04585) | [GitHub](https://github.com/tiangexiang/vgi_code)
+  > 验证「大规模预训练已赋予图像生成器广泛视觉知识」的假设：冻结全部预训练权重，仅调制层特征输出，测试时借助单个视觉示例对引导，即可将生成器导向期望输出分布。构建含13项任务的Generalist Vision Bench，仅16个示例对即可使六个预训练生成器平均性能从20%升至55%（测试集17,511次查询从23%升至57%），并揭示共享任务结构、可预测微调排名等性质。
+
+- **Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples** `[无需训练]` — [2612.06456](https://arxiv.org/abs/2612.06456) | [GitHub](https://github.com/afshinsadeghi/gbf-evidential-graph-reasoning)
+  > 针对RAG中证据被隐式合并、每条事实贡献不可检查、证据冲突时仍强行给结论的问题，提出证据图推理：将证据结构化为知识图，用Dempster-Shafer信度函数为每条三元组赋予分级支持与反驳，经软逻辑算子融合，质量不支持结论时弃答，聚合显式可检查。在AVeriTeC和PubHealth上发现「检索绑定边界」：符号融合仅当检索三元组携带方向性信号时优于无检索基线，高中性三元组比例可解释优势消失的情形。
+
+- **WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents** `[API]` — [2612.02298](https://arxiv.org/abs/2612.02298) | [GitHub](https://github.com/ACE-Prism/WebRelay)
+  > 提出浏览器智能体任务合成框架WebRelay：先在517站点信息流图上锁定跨站路线与轨迹可检查需求，再由语言模型选实体并表述目标，生成3,549个任务并精选出100个人工审核的LH-LiveWeb任务，配套BrowseHarness统一执行与评测。七个前沿模型严格成功率仅45.0%~70.0%，只看答案会高估18~33个百分点；四种harness差距近20分。
+
+- **Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents** `[MeM]` — [2612.07857](https://arxiv.org/abs/2612.07857) | [GitHub](https://github.com/yagobski/EvoPrivacy)
+  > 发现自进化LLM智能体将习得的过程与记忆笔记跨授权上下文复用，形成「环境权限」问题：无攻击、无污染、反馈只奖励任务完成时，智能体仍向从未学习过的上下文泄露更多策略拒绝的数据，六个7B~32B模型六代学习后泄露增至1.7~3.2倍，近八成增长在首次固化进记忆时已出现。提出为每个习得工件绑定来源情节的策略键，派生工件继承父标签交集，选择器先过滤再排序，3,672组对比中在学习键之外完全回到学习前水平。
+
+- **The Style of Thinking: Linguistic Fingerprints of Reasoning Traces** `[无需训练]` — [2612.07718](https://arxiv.org/abs/2612.07718) | [GitHub](https://github.com/alemiaschi/style-of-thinking)
+  > 提出从语言特征刻画推理模型思维风格的框架，提取七个推理模型（三个模型家族）在四个推理基准上推理轨迹的形态句法、句法与词汇特征「语言指纹」。发现各模型语言风格独特，独特性随规模增大而减弱且与准确率负相关；成功与失败轨迹在轨迹长度、话语标记、不确定性表达上存在跨模型共享的差异，且在推理开头与结尾最强，说明问题的语言框定与答案表述形式对推理成败最具指示性。代码与数据已开源。
