@@ -1,0 +1,66 @@
+[
+  {
+    "date": "2026-12-08",
+    "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+    "arxiv_id": "2612.11533",
+    "github": "https://github.com/haiquanlu/LoopMax",
+    "abstract": "针对 Looped Transformer 解码延迟高的问题，提出投机解码框架 LoopMax：复用目标模型权重与末轮前缀 KV cache 在浅层并行起草多个 token，并跨循环深度投机验证，一次全深度前向可验证多个草稿块，平均接受长度超 16 token。在 3 个循环 Transformer、7 个基准上平均加速 9.9 倍，为 DFlash 的 1.9 倍，且解码无损。",
+    "tags": []
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Nanolize Code with Agents",
+    "arxiv_id": "2612.10354",
+    "github": "https://github.com/NVlabs/nanolize",
+    "abstract": "针对代码库臃肿推高 coding agent token 成本的问题，提出 nanolize：由 agent 依据行为规格从头重写仓库，改写与验证分离——先在原仓库冻结测试与基线输出作为行为检查，再验证重写版保持所选行为。在 Detectron2 等 9 个仓库平均减少 45.3% token 并通过全部 715 项检查，另 14 个仓库平均减少 58.8%。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration",
+    "arxiv_id": "2612.10424",
+    "github": "https://github.com/KD-TAO/ParaOmniAgent",
+    "abstract": "面向长视频理解的原生全模态智能体，结合主动媒体探索与并行子智能体委派：主智能体按推理需求动态调节采样密度与分辨率，SubAgent 在隔离上下文中并行执行子任务并返回文本结论；以混合 agentic SFT 与 JMS-GSPO 联合优化编排与感知。在 VQA、TG、AVQA、L-AVQA 上较端到端基线提升 5.8~16.2 个百分点，且 token 更少。",
+    "tags": ["VLM", "API"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Three Types of Cost-Aware LLM Routing",
+    "arxiv_id": "2612.07500",
+    "github": "https://github.com/LAMDA-Model-Reuse/Cost-Aware-LLM-Routing",
+    "abstract": "从经济学视角将成本感知 LLM 路由系统分为三类：边际成本路由权衡质量收益与额外成本，个体成本路由在单查询预算内追求最优质量，聚合成本路由在共享预算下跨查询分配。建立涵盖预测精度与质量-成本权衡的统一评估框架，用 8 种路由方法在金融成本与估算能耗下实验，发现相似质量-成本前沿下各方法满足具体成本目标的能力差异显著，并刻画三者的数学性质与等价条件。",
+    "tags": []
+  },
+  {
+    "date": "2026-12-08",
+    "title": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+    "arxiv_id": "2612.04831",
+    "github": "https://github.com/LongmemOS/longmemos-benchmarks",
+    "abstract": "面向企业智能体的确定性长期记忆操作系统，单一 Rust 可执行文件，写入零 LLM、零学习 embedding，会话持久化到加密 append-only 本地存储，以哈希校验与 supersedes 链保证可溯源。在 5 个基准 10957 条评测上 LongMemEval-S 达 95.40%、LoCoMo Cat1-4 达 92.86%，冷启动 167ms、内存约 75MB，开源逐题审计套件。",
+    "tags": ["MeM"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs",
+    "arxiv_id": "2612.10823",
+    "github": "https://github.com/GVCLab/TinyLoop",
+    "abstract": "针对 DiT 参数量大、深度剪枝损伤生成质量的问题，提出结构化深度剪枝与保留块权重共享复用结合的框架：利用各块对重复执行敏感度不同的特点，以计算感知循环分配学习每块执行次数，再经教师特征蒸馏恢复质量。DiT-XL/2 参数减少 49.6%，ImageNet 256 上 FID 仅从 2.27 升至 2.76，优于同规模 TinyFusion，亦适用于 JiT 与 Qwen-Image。",
+    "tags": ["扩散模型"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "What Do Converging Representations Share? A Channel-Theoretic Content Decomposition of Cross-Modal Alignment",
+    "arxiv_id": "2612.08354",
+    "github": "https://github.com/fatihkutlu/converging-representations",
+    "abstract": "柏拉图表示假说认为跨模态表示随规模收敛，但相似性来源不明。该研究用信道理论证明可共享内容受双方观测可见内容约束，并提出基于输入级内容移除与 64 子集精确 Shapley 值的分解方法。对独立训练的 DINOv2 与 Qwen2.5 的预注册实验发现：对齐并非来自共享捷径，而由狭窄内容切片承载——物体名词贡献 71% 增益，颜色虽可解码却不贡献对齐。",
+    "tags": ["VLM"]
+  },
+  {
+    "date": "2026-12-08",
+    "title": "Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own",
+    "arxiv_id": "2612.11691",
+    "github": "https://github.com/liyu2195/imitation-and-selection",
+    "abstract": "以教师的自然错误为示踪剂，追踪其在蒸馏教师推理、拒绝采样微调与强化学习三条后训练路径中的流向。核心发现由学生已给出某标签的概率 p 统一刻画：模仿以 1-p 的权重拉动标签，会导入学生本不会犯的错误；而在学生自身样本中做选择无法导入错误，却会固化师生共有的错误、阻碍数据本应带来的纠正。审计学生部分认同的标签可消除 79% 的多余错误标签，结论在 GSM8K、MATH 与代码任务上均得到验证。",
+    "tags": ["RL", "微调"]
+  }
+]
