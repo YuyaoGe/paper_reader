@@ -7193,3 +7193,38 @@
 
 - **Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own** `[RL]` `[微调]` — [2612.11691](https://arxiv.org/abs/2612.11691) | [GitHub](https://github.com/liyu2195/imitation-and-selection)
   > 以教师的自然错误为示踪剂，追踪其在蒸馏教师推理、拒绝采样微调与强化学习三条后训练路径中的流向。核心发现由学生已给出某标签的概率 p 统一刻画：模仿以 1-p 的权重拉动标签，会导入学生本不会犯的错误；而在学生自身样本中做选择无法导入错误，却会固化师生共有的错误、阻碍数据本应带来的纠正。审计学生部分认同的标签可消除 79% 的多余错误标签，结论在 GSM8K、MATH 与代码任务上均得到验证。
+
+## 2026年12月9日
+
+- **Armil: Verifiable Recursive Self-Improvement of AI Infrastructure** `[API]` — [2612.11567](https://arxiv.org/abs/2612.11567) | [GitHub](https://github.com/INTOSYN/aritheia)
+  > 提出可验证递归自我改进系统Armil：自托管优化器改进自身执行栈时，每轮升级须经Aritheia独立算子验证与自动控制器晋升，避免静默数值错误污染基线。DeepSeek V4.1 Flash改进自身八卡推理栈11个版本，吞吐提升10.17倍，回放时间降88.5%；Claude Fable 5.1将TPU负载加速1.61~1.64倍。纯回放筛选会晋升错误内核，Aritheia能一代内拦截故障。
+
+- **OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents** `[RL]` — [2612.13675](https://arxiv.org/abs/2612.13675) | [GitHub](https://github.com/zyy182/OSCP)
+  > 提出基础模型智能体RL的辅助预测方法OSCP：每轮策略更新复用当前策略rollout，从成功轨迹提取按时间排序的状态变化作辅助目标，与RL目标联合优化，无需额外交互或世界模型。基于Qwen2.5-7B-Instruct，在ALFWorld和WebShop分别达84.6%和73.9%成功率，较GRPO提升9.5和5.8个百分点；ScienceWorld上少用40.6%的rollout即达同等成功率。
+
+- **Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation** `[VLM]` — [2612.09674](https://arxiv.org/abs/2612.09674) | [GitHub](https://github.com/facebookresearch/fuxi)
+  > 通过梯度分析发现统一多模态模型中理解与生成任务的梯度几乎正交，冲突在于对网络深度与宽度的竞争而非优化方向。提出三层协调架构Fuxi：深度上用角色查询注意力残差自适应融合不同深度特征；宽度上用角色池化混合专家分配独立专家池；表示上用端到端统一VAE训练自编码器形成单一隐空间。单一骨干即可完成图像理解、生成与编辑，三个模块均同时提升两任务性能。
+
+- **Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps** `[扩散模型]` — [2612.11698](https://arxiv.org/abs/2612.11698) | [GitHub](https://github.com/chih-hao-lin/revelio)
+  > 发现局部编辑仅存在于少数隐空间token，粘贴回输入隐空间即可保留编辑且不影响其余内容。提出Revelio：映射预测器单步前向预测稀疏编辑图，稀疏编辑器仅去噪被标记token、其余直接复制，实现未编辑内容的完全保留且计算随编辑伸缩。在少步、多步图像编辑器及视频编辑器上，以2.8~3.9倍更低的扩散Transformer计算量实现高质量编辑，内容保持优于已有区域跳过方法，并支持多轮无漂移编辑。
+
+- **Learning at and Beyond the Competence Boundary for On-Policy Post-Training** `[RL]` — [2612.06757](https://arxiv.org/abs/2612.06757) | [GitHub](https://github.com/ElaineZhao92/CASE)
+  > 提出on-policy后训练框架CASE，同时自适应调整响应与任务分布：每轮保留接近学生能力边界的任务，由教师智能体诊断反复失败并生成经验证的针对性中间问题，学生再用带可执行奖励的GRPO学习新采样响应。基于Qwen-3.5-9B在代码、数学、金融评估，选择与生成带来互补增益，域外基准平均pass@1较基座提升7.69个百分点，并给出教师选型等系统分析。
+
+- **Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths** `[无需训练]` — [2612.11172](https://arxiv.org/abs/2612.11172) | [GitHub](https://github.com/HenDav/qfd)
+  > 将提升LLM成功率形式化为控制不必要干预率的同时提高成功概率，推导出Q-Filtered Decoding：每步移除成功概率低于阈值的候选token，阈值可界定保持基座成功生成不变的概率下界。用施加于最终隐状态的单一矩阵估计全部候选概率，仅增0.25%参数且冻结基座权重，吞吐达基座99.7%。在数学推理、上下文忠实与有害遵从九个组合上成功率提升0.02~0.21，保持17~41%成功生成完全不变。
+
+- **HarnessTax: How Much Does the Harness Matter for Coding Agents?** `[API]` — [2612.05657](https://arxiv.org/abs/2612.05657) | [GitHub](https://github.com/HarnessTax/harnesstax)
+  > 系统研究编程智能体harness对成本与成功率的影响：在SWE-bench Lite、Terminal-Bench等四个基准上评估8模型×3种harness，发现harness对成功率影响小但对成本影响巨大——Claude Code成本是Pi的2.1倍而成功率无差异。额外成本来自重复发送的系统提示与工具定义；消融显示开启子智能体成本增至3倍却不提升成功率。
+
+- **First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost** `[无需训练]` — [2612.08857](https://arxiv.org/abs/2612.08857) | [GitHub](https://github.com/Bar-A-94/F2R)
+  > 提出First-to-Repeat采样：逐条采样rollout，某答案第二次出现即停止并返回，无需阈值、置信度与训练，预算由问题分布自适应决定。在15个基准、8个模型（4B~120B、四个家族）上平均2.64次采样即停，以多数投票4%的成本恢复其相对pass@1改进的79.5%。理论分析给出何时早停安全，并推广到第m次重复停止族：m=5时以11%的rollout即与64票多数投票持平。
+
+- **DoZero: Tiny Portuguese Embedding Models Trained from Scratch** — [2612.13444](https://arxiv.org/abs/2612.13444) | [GitHub](https://github.com/tardellirs/dozero-embed)
+  > 提出从零训练的葡萄牙语嵌入模型族DoZero（1.5M~37.5M参数），单MoE编码器双输出：均值池化单向量用于分类聚类，128维token向量配MaxSim迟交互用于检索。两阶段训练：先蒸馏Qwen3-Embedding-8B至单向量，再在LLM合成查询-段落对上联合训练。MTEB-BR上小模型达48.6/50.0 macro，超越榜单97M参数以下模型，四核CPU每秒编码390/80段落。
+
+- **Compressing Lean Proofs into Faithful and Concise Human Mathematical Language: A Case Study on the Riemann Hypothesis** `[API]` — [2612.13303](https://arxiv.org/abs/2612.13303) | [GitHub](https://github.com/JosephZZ/Lean-Proofs-To-Math)
+  > 针对机器已验证但无人可读的黎曼猜想Lean证明（约7.1万行），提出将理解视为面向特定读者的压缩：明确语言、读者、详细程度与信息量后做两级压缩。第一级Proof Breakdown拆为113个定理，每个一段话概括、可重建并经Lean校验；第二级Proof Roadmap以七个框全局梳理论证。以数学研究生为读者（AI模拟），既呈现关键思想又保证逐步可验证，还发现原证明32处文档小问题（非逻辑错误）。
+
+- **Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models** `[VLM]` — [2612.11792](https://arxiv.org/abs/2612.11792) | [GitHub](https://github.com/jinsong8/RVGR)
+  > 重新审视视觉接地推理：现有证据多混杂了教师蒸馏、指令微调与缺失纯文本基线等因素。基于多模态推理模型构建受控测试台，用模型自身、更强教师与场景图三种来源构造接地轨迹，各配去除框的纯文本副本同配方训练，在17个基准上评估。模型能生成准确框，但三种来源下接地对平均分改变至多0.2分，唯一收益是合成轨迹的计数；轨迹来源本身影响达2.5分。分析表明模型学到的主要是接地格式，框指向其原本就关注的区域。
