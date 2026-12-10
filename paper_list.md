@@ -7228,3 +7228,50 @@
 
 - **Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models** `[VLM]` — [2612.11792](https://arxiv.org/abs/2612.11792) | [GitHub](https://github.com/jinsong8/RVGR)
   > 重新审视视觉接地推理：现有证据多混杂了教师蒸馏、指令微调与缺失纯文本基线等因素。基于多模态推理模型构建受控测试台，用模型自身、更强教师与场景图三种来源构造接地轨迹，各配去除框的纯文本副本同配方训练，在17个基准上评估。模型能生成准确框，但三种来源下接地对平均分改变至多0.2分，唯一收益是合成轨迹的计数；轨迹来源本身影响达2.5分。分析表明模型学到的主要是接地格式，框指向其原本就关注的区域。
+
+## 2026年12月10日
+
+- **WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales** `[VLM]` — [2612.15097](https://arxiv.org/abs/2612.15097) | [GitHub](https://github.com/Tencent/WeMM-Embedding)
+  > 提出通用全模态嵌入模型族WeMM-Embedding-Omni（0.9B至35B-A3B），支持文本、图像、视觉文档、音频及交错输入。采用三阶段训练：大规模全模态对齐、多教师蒸馏及闭集决策联合训练。35B-A3B在MMEB-v3达65.4分显著超越现有模型，0.9B小模型亦超过多数大基线；在音频与视听基准上领先近10分，并开源权重与代码。
+
+- **OpticsLab: Can LLM Agents Run Laboratory Experiments?** `[API]` — [2612.13082](https://arxiv.org/abs/2612.13082) | [GitHub](https://github.com/qhjqhj00/OpticsLab)
+  > 提出交互式光学实验基准OpticsLab，测试LLM智能体在噪声、不完美仪器和有限预算下执行实验的能力。四层前向物理引擎覆盖几何路由、波动传播与探测，并注入制造公差、热漂移等六类真实误差，20个主题支持确定性评分。评估18个开闭源模型发现，最佳模型在严格校准下仅通过约半数任务，从零搭建复杂光路得零分。
+
+- **SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale** `[VLM]` `[微调]` — [2612.14240](https://arxiv.org/abs/2612.14240) | [GitHub](https://github.com/Multimedia-Semantic-Analytics-Lab/SAMTok-v2)
+  > 提出SAMTok-v2，将点、框、掩码提示统一映射为两个离散token，使多模态大模型通过下一token预测实现区域理解与分割。构建含1120万图像的DenseWorld-v2密集描述数据进行中训，再通过冷启动SFT与多教师在策略蒸馏整合分割、区域描述与VQA专家。4B模型GRES达79.5 gIoU，六个VQA基准平均79.1分。
+
+- **ClickWise: From Target Presence to Actionability in GUI Grounding** `[VLM]` `[无需训练]` — [2612.11116](https://arxiv.org/abs/2612.11116) | [GitHub](https://github.com/yoonsik-park/clickwise)
+  > 聚焦GUI定位中的「可执行性」：目标可见但被弹窗遮挡或禁用时，模型应拒绝点击。构建含3473组真实应用指令-截图对的ClickWise基准，发现15个模型中GUI专用模型对目标缺失指令拒绝率高达42%，但对遮挡或禁用目标几乎不拒绝。提出无需训练的Ground-then-Judge方法利用模型自身判断弥补落差，点击准确率与拒绝率均值从56.1提升至75.7。
+
+- **Training at Long Context via an Adaptive-Size Refreshable Memory** `[长文本]` `[RL]` — [2612.10052](https://arxiv.org/abs/2612.10052) | [GitHub](https://github.com/atom-llm/atom)
+  > 提出可刷新记忆RefMem，在KV缓存跨越窗口边界时按层和头根据最新查询重新评估并淘汰键值对，将其转化为自适应大小的循环状态，策略经自蒸馏与任务奖励RL学习。训练时逐块处理序列并跨块传递压缩记忆且保留全序列梯度。Qwen3-4B-Thinking在16万token上RLVR后训练，精度与全记忆相当，单步可容纳3倍上下文，SGLang吞吐提升2.2倍。
+
+- **Interactive Monitoring: Can Questioning Mitigate Misbehavior?** `[API]` — [2611.40052](https://arxiv.org/abs/2611.40052) | [GitHub](https://github.com/UKGovernmentBEIS/control-arena)
+  > 提出交互式监控机制：监控器不接管控制权，而是在智能体执行过程中针对其行为提出质疑，从而前瞻性地抑制有害副目标。在SHADE-Arena与ControlArena Django上评估发现，基于行为的提问持续降低副目标完成率，例如SHADE-Arena中从46.0%降至20.7%，即使智能体被指示隐瞒或允许欺骗性解释依然有效，且选择性提问能以较低主任务效用代价实现安全控制。
+
+- **Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity** `[VLM]` — [2612.15336](https://arxiv.org/abs/2612.15336) | [GitHub](https://github.com/ZzzzzzHhhhhhh/Rethinking-VLM-Calibration)
+  > 系统研究VLM权重剪枝中校准数据的选择与使用方式。跨五种VLM骨干与四类基准发现：任务匹配并非可靠的校准源选择标准，输入表征接近度无法预测剪枝后激活保真度；联合与分解校准流不可互换，共享多模态流偏向视觉token而损害文本表征；视觉编码器对自然图像源较稳健，而语言模型受益于保留视觉接地语言结构的文本。
+
+- **Code2LiveDeck: Agentic Generation of Dynamic Presentations** `[微调]` — [2612.11425](https://arxiv.org/abs/2612.11425) | [GitHub](https://github.com/Ruize-Ma/Code2LiveDeck)
+  > 提出Code2LiveDeck，将自然语言请求转化为自包含、可在浏览器执行的交互式HTML演示文稿，兼顾视觉与运行时行为。通过带浏览器反馈的完整创作轨迹构建LiveDeck-SFT-8k数据集，对9B开源模型进行监督微调，并采用在策略自蒸馏将阶段末修订知识蒸馏至早期决策。9B模型较SFT减少16.1%创作轮次，总分从50.3提升至54.5。
+
+- **Action Decision Models for Computer Use** `[VLM]` `[RL]` `[微调]` — [2612.11711](https://arxiv.org/abs/2612.11711) | [GitHub](https://github.com/RAIVNLab/action-decision-models)
+  > 提出动作决策模型ADM，教师利用特权前瞻比较候选动作的短程续接以学习动作偏好，学生仅凭当前观测与交互历史复现偏好，同时服务于测试时扩展与执行器改进。在三个网页基准上任务成功率提升超5%，Qwen3.5-9B经SFT在OSWorld-Verified达60.1%；4M参数轻量头以约40%更低计算量匹配4B解码器，离线偏好训练与在线RL进一步带来5.7%~8%增益。
+
+- **Learning Variable Length Visual Tokens for Efficient Vision Language Models** `[VLM]` `[微调]` — [2612.06803](https://arxiv.org/abs/2612.06803) | [GitHub](https://github.com/Yusen-Peng/VLVLM)
+  > 针对免训练视觉token剪枝在文字密集图像上精度损失大的问题，提出基于训练的VLVLM，利用轻量边界预测器动态分块图像token。在4倍压缩下，文字密集视觉基准保留89%原始性能，优于固定池化（87%）与免训练压缩（82%），通用任务保留99%；8倍压缩下仍保留85%性能。学习到的边界与文字区域高度对齐，在多种VLM架构上有效。
+
+- **ReDefiNER: Rule-Defined Named Entity Recognition** — [2612.14592](https://arxiv.org/abs/2612.14592) | [GitHub](https://github.com/Jungroo-AI/redefiner)
+  > 提出0.8B非生成式实体抽取模型ReDefiNER，依据自然语言规则手册（含类型描述、优先级与排除规则）抽取并标注字符级span。以Qwen3.5-0.8B为骨干，规则手册仅编码一次并复用标记状态，配合span评分与标签匹配头，推理时无需更新权重即可编辑规则。在GoLLIE的13个NER数据集上平均F1达59.8，超越34B的GoLLIE（58.1）。
+
+- **Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents** `[VLM]` — [2609.27461](https://arxiv.org/abs/2609.27461) | [GitHub](https://github.com/zeyu1998/MVCAP)
+  > 提出运动视觉验证码MVCAP，将目标语义编码为运动定义的前景结构，使其仅能通过从动态演化背景中做时间分割来恢复，分为连贯运动、结构运动与生物运动三级。配套600个在线浏览器实例的MVCAP-Bench显示显著人机差距：人类准确率99.6%，最佳GUI智能体仅16.8%，接近随机水平，证实难点主要来自动态背景伪装。
+
+- **LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training** `[RL]` `[微调]` — [2612.03679](https://arxiv.org/abs/2612.03679) | [GitHub](https://github.com/dltmddbs100/LEAN)
+  > 提出轻量级RAG上下文压缩框架LEAN，通过监督微调建立证据感知策略，再以答案质量与压缩率为统一反馈信号进行目标对齐强化学习，平衡证据保留、高压缩率与低延迟。跨多种检索深度设置下均取得有竞争力的问答性能与极低压缩延迟，且随检索深度增加优势更明显；证据级分析显示其能在高噪声环境中有效区分支撑证据与误导性干扰项。
+
+- **How Predictable Is Expert Routing in MoE Models?** — [2612.13265](https://arxiv.org/abs/2612.13265) | [GitHub](https://github.com/DaizeDong/moe-routing-predictability)
+  > 系统研究MoE模型专家路由的可预测性，将路由预测从当前token拓展至未来解码步，并量化跨层与跨步信号的贡献。对16个MoE模型的测量表明：下一token约90%的专家激活可被预测，但64步后降至约18%；训练预测器可恢复约一半的近期可预测性，其余取决于尚未采样的token；在边缘端慢速链路下预缓存专家可节省12%~14%解码时间。
+
+- **Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers** — [2611.41556](https://arxiv.org/abs/2611.41556) | [GitHub](https://github.com/matthew-ritch/spanner)
+  > 提出纯权重伪度量Spanner（D），将注意力与MLP不变量投影到共享token上，结合Yanai GCD比较层跨度，实现跨架构、跨分词器与跨维度的LLM血缘追踪，且对残差流旋转等对称性不变。D²在Pythia上有效刻画累计学习率（R²=0.98），区分权重继承与行为趋同；在单张L40S上约17小时即可完成1000个8B模型的全距离矩阵审计。
