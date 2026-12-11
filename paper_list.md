@@ -7275,3 +7275,32 @@
 
 - **Spanner: a Weights-Only Lineage Distance for LLMs Across Architectures and Tokenizers** — [2611.41556](https://arxiv.org/abs/2611.41556) | [GitHub](https://github.com/matthew-ritch/spanner)
   > 提出纯权重伪度量Spanner（D），将注意力与MLP不变量投影到共享token上，结合Yanai GCD比较层跨度，实现跨架构、跨分词器与跨维度的LLM血缘追踪，且对残差流旋转等对称性不变。D²在Pythia上有效刻画累计学习率（R²=0.98），区分权重继承与行为趋同；在单张L40S上约17小时即可完成1000个8B模型的全距离矩阵审计。
+
+## 2026年12月11日
+
+- **Can Coding Agents Build Search Engines?** `[API]` — [2612.16984](https://arxiv.org/abs/2612.16984) | [GitHub](https://github.com/VectorSpaceLab/Search-Engine-Bench)
+  > 提出Search-Engine Bench，首个评估编程智能体自主开发与优化搜索引擎的基准，涵盖搜索流水线构建、骨干训练与RAG开发等47项真实任务，并将公开验证开发与私有查询隔离评测分离。评估多家闭源与开源模型搭配编程智能体框架发现，智能体多数运行能产出可执行方案，但在适配任务特定需求、平衡检索质量与延迟开销、利用验证反馈及泛化到未见查询上仍有明显局限。
+
+- **Code as Pixels: Language Model Programs for Better Image Diffusion** `[API]` `[无需训练]` `[扩散模型]` — [2612.17346](https://arxiv.org/abs/2612.17346) | [GitHub](https://github.com/Hongyang-Du/code_as_pixels)
+  > 提出免训练框架Code as Pixels，用语言模型程序控制冻结扩散模型。去噪中间步将干净潜变量解码为图像，由视觉语言模型编写Python脚本修改文字、数量与布局像素，再仅对修改区域重编码去噪。单轮文生图获六项基准开源SOTA，超越Qwen-Image与Nano-Banana-Pro；三轮实现无微调多轮编辑，扩展测试时计算可使MiniMax-H3-Image超越Nano-Banana-3。
+
+- **Into the Continuum: Efficient Semi-Continuous Diffusion LLMs** `[扩散模型]` — [2612.16310](https://arxiv.org/abs/2612.16310) | [GitHub](https://github.com/xyangzhou/SC-dLLM)
+  > 提出半连续扩散语言模型SC-dLLM，以低数据成本将预训练自回归LLM转化为分块连续状态生成。通过联合端点重构与内部去噪，兼容掩码、连续状态与干净token上下文；每块从离散掩码出发，以随机连续状态修正未定位置，并提交高置信离散token。7B模型仅额外使用约11亿token（约为ELF的1/41），在七项基准上平均63.89分，超越自回归基座与Fast-dLLM v2，且吞吐更高。
+
+- **KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning** `[微调]` — [2612.13730](https://arxiv.org/abs/2612.13730) | [GitHub](https://github.com/kvcache-ai/ktransformers)
+  > 提出异构微调系统KT-FT，以CPU-GPU协同计算替代传统卸载，解决万亿参数MoE微调的带宽瓶颈与显存膨胀。结合布局感知内存引擎消除重排开销，配合抗倾斜调度避免长上下文OOM，并提出LoRA Experts利用剩余显存加速收敛与提升质量。多个前沿MoE上微调吞吐达此前系统的4.0~16.1倍，支持128K上下文无OOM；仅需10GB显存配合CPU即可以BF16微调671B的DeepSeek。
+
+- **C^{3}-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions** `[API]` `[无需训练]` — [2612.16893](https://arxiv.org/abs/2612.16893) | [GitHub](https://github.com/VisionXLab/C3-Edit)
+  > 提出C³-Edit Bench，从场景复杂度、细粒度约束与操作组合三维度构建含1300项任务、四级难度的图像编辑评测，结合原子清单核验与区域解耦一致性评估。最优模型GPT Image 2在极端任务上完整满足率仅41.38%。进一步提出免训练智能体C³-Edit Agent，融合多策略探索、可验证渐进修复与源像素锚定，在严格指令准确率具竞争力的同时取得最高非目标一致性（PSNR达31.50 dB）。
+
+- **Perdura: The Model Decides, the Runtime Keeps State** `[API]` — [2612.05288](https://arxiv.org/abs/2612.05288) | [GitHub](https://github.com/R0k1e/perdura-agent)
+  > 探讨LLM智能体框架中模型与运行时的分工，主张「模型负责决策，框架维护状态」。提出CodeAct框架Perdura，由运行时保存任务状态并向模型展示投影，而非仅保留对话记录让模型逐步推断当前状态。与四种主流框架对比，Perdura在八组模型-基准设置中的七组位于效果-成本帕累托前沿；去掉状态机制后，强模型维持同等分数的成本上升11%~38%，且中断后可从持久化状态恢复任务。
+
+- **B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents** `[MeM]` `[RL]` — [2612.16400](https://arxiv.org/abs/2612.16400) | [GitHub](https://github.com/kms0805/B-Mem)
+  > 提出基于显式信念状态的智能体知识复用框架B-MEM，解决传统RAG直接注入检索技能导致执行冗余或不可行的问题。框架根据历史动作与观测推断环境与任务进展的自然语言信念，据此评估检索技能的适用性与效用，并将有用内容改写为执行指导。作为推理框架在ALFWorld与WebShop上以最少步数取得最高成功率；结合强化学习训练后，ALFWorld平均成功率达98.8%，WebShop得分90.3。
+
+- **Flow Model Post-Training as Representation Distribution Matching** `[RL]` `[扩散模型]` — [2612.16508](https://arxiv.org/abs/2612.16508) | [GitHub](https://github.com/vita-epfl/FlowRDM)
+  > 提出FlowRDM，将流模型后训练统一表述为表征分布匹配，利用不可微黑盒奖励。每轮对同条件采样一组输出，按奖励加权并在特征空间匹配分布，通过核函数让高奖励样本引导邻近样本，无需奖励梯度。SD3.5-Medium与FLUX.1-dev总奖励提升59.7%与14.1%，优于DiffusionART与DiffusionNFT；驾驶有责事件间距提升45.5%，人形机器人跟踪以少33%步数超越FPO++。
+
+- **Unlocking Compositional Visual Generation via Reinforcement Learning** `[RL]` `[扩散模型]` — [2612.16496](https://arxiv.org/abs/2612.16496) | [GitHub](https://github.com/SHI-Labs/Imago)
+  > 提出面向组合式文生图的在线强化学习后训练方案Imago。构建按提示词长度分层的评测套件与独立视觉吸引力指标，发现轻量多模态LLM的零样本概率加权评分ProbScore优于偏好奖励模型，且能避免奖励作弊。构建场景图可控语料并采用由短到长的两阶段课程；结合前缀共享树采样、免训练特征调制与速度范数正则，降低计算与梯度方差。6B与8B模型达到开源SOTA，不损失视觉美感，接近Nano-Banana 2。
