@@ -1,0 +1,82 @@
+[
+  {
+    "date": "2026-12-14",
+    "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+    "arxiv_id": "2612.18769",
+    "github": "https://github.com/hypervolve-ai/rsi-compass",
+    "abstract": "提出开放可扩展的自动科研与自我改进评测框架RSI-Compass，将2~8小时容器化内层研究循环与外层进化循环解耦，覆盖LLM后训练、蛋白质建模与智能体框架优化等5类共10项任务，并提供防泄漏审计与实时排行榜。评估6个前沿科研系统及3种自我进化范式发现：无单一系统全面占优；外层自我改进可让中等智能体比肩更强静态系统，但激进进化易引发负迁移与跨环境衰减。",
+    "tags": ["API"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+    "arxiv_id": "2612.18943",
+    "github": "https://github.com/QwenLM/Qwen-Image-2.1",
+    "abstract": "提出开源通用图像生成基础模型Qwen-Image-2.1，统一文生图、单多图编辑与透明图像生成。采用潜空间对齐的RGB/RGBA VAE，将光栅中心强化学习与透明感知持续训练解耦，再通过在策略蒸馏统一能力。设计混合粒度因果注意力，文本用token级掩码、图像用chunk级掩码以复用静态KV缓存，1024x1024八图编辑加速6.70倍，LMArena开源文生图与单图编辑排名第一。",
+    "tags": ["RL", "扩散模型"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "SiliconCoder: Learning to Code Professionally across the Semiconductor Design Flow",
+    "arxiv_id": "2612.09384",
+    "github": "https://github.com/Zhiman-BJ/SiliconCoder",
+    "abstract": "提出面向半导体设计的27B代码模型SiliconCoder，以知识树数据飞轮定位工业软件包能力缺口，合成可自动验证的编程任务。训练分两阶段：先蒸馏验证后的教师回答，收益趋平后改用模型自身验证回答，并借标准答案诊断失败样本生成修复轨迹。在RTL、VHDL、SPICE等10项基准上平均分由52.47%升至70.93%，输出token减少37.2%，以百分之一参数量比肩2.8T教师模型Kimi K3。",
+    "tags": ["微调"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Harnessing Intact Semantic Representation for Discrete Visual Generation",
+    "arxiv_id": "2612.03282",
+    "github": "https://github.com/yuemingPAN/IRD",
+    "abstract": "提出离散扩散视觉生成框架IRD，联合生成完整语义表征与面向重建的图像潜变量，引入预训练视觉编码器的高层语义先验以缩小离散与连续扩散的生成质量差距。针对渐进式解掩码仅保留部分预测token导致语义传播不完整的问题，设计自条件机制复用上一步未提交的预测，在去噪全程提供完整语义引导。在ImageNet 256x256类条件生成上取得离散扩散方法SOTA的FID 1.17，质量媲美领先连续扩散模型。",
+    "tags": ["扩散模型"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "Can We Linearize Transformers without Training? An Analysis of Random Feature Approximation for Attention Maps",
+    "arxiv_id": "2612.18631",
+    "github": "https://github.com/Hikari43/RF-for-TFL",
+    "abstract": "从理论与实验层面分析基于随机特征的无训练注意力线性化方法，探究其为何难以保持预训练因果softmax注意力模型的性能。理论证明即使输入分布符合实际配置，无偏随机特征近似仍会产生随序列长度指数增长的核近似误差。结合预训练模型上的实证分析发现，少量高误差的核近似即可显著拖累下游任务表现，为免训练长上下文注意力线性化的误差来源与改进方向提供了系统解释。",
+    "tags": ["无需训练", "长文本"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization",
+    "arxiv_id": "2612.12533",
+    "github": "https://github.com/Siaaaaaa1/anytool-agent",
+    "abstract": "提出面向稀缺API生态的工具智能体框架AnyTool-Agent，结合API引导的组合式任务合成与执行落地策略优化EGPO。前者自底向上组合API规范构建任务，生成经语义验证的SFT演示与沙盒重放的RL参考；后者融合参考匹配、确定性执行反馈与组内稀缺加权，无需额外推理即可实现动作级优势重加权。AppWorld上API覆盖数达随机探索的2.4倍，EGPO较原版GRPO提升2.53~7.38个百分点。",
+    "tags": ["RL", "微调"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+    "arxiv_id": "2612.14829",
+    "github": "https://github.com/HengtaoWu/xlive",
+    "abstract": "提出全双工实时语音智能体X-Live，缓解长时后台任务与持续对话间的干扰。前端模型X-Live Dual基于Qwen3-30B-A3B经SFT与RL训练，采用动作门控双分支架构并行解码对话与工具调用，配合异步运行时支持任务委派、修改与取消。在Full-Duplex-Bench v3领跑开源系统，新建异步基准AsyncVoiceBench上Pass@1较最强外部基线翻倍（0.470对0.230）。",
+    "tags": ["微调", "RL"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "DecisionScore: Exploring Decision Models for Summarization Evaluation",
+    "arxiv_id": "2612.15773",
+    "github": "https://github.com/HaohanYuan01/DecisionScore",
+    "abstract": "提出摘要评估新范式Decision-as-a-Judge及框架DecisionScore，利用决策模型直接输出P(Yes)概率，单次前向完成忠实度与覆盖率评分。零样本版DecisionScore-ZS综合忠实度超越所有基线，API成本仅为G-Eval的1/70；LoRA微调的2B本地模型DecisionScore-FT在忠实度与覆盖率基准上均优于本地基线，并在LLM生成摘要上取得最高人类一致性。",
+    "tags": ["API", "微调"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection",
+    "arxiv_id": "2612.18922",
+    "github": "https://github.com/LangShiyun/TRACER",
+    "abstract": "提出可泛化图像伪造检测框架TRACER，基于Qwen3-VL与SAM从细粒度伪影和高层逻辑双重视角联合建模伪造分布偏差。双流架构分别建模两类证据，通过双向证据共享促进信息交互，结合混合层交互控制跨流交换的特征深度，并以渐进式证据训练逐步激活跨流协作。多场景基准上证据定位平均mIoU提升8.5%、判别准确率提升21.7%，在近期生成器合成的图文零样本检测上达93.6%准确率。",
+    "tags": ["VLM", "微调"]
+  },
+  {
+    "date": "2026-12-14",
+    "title": "VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents",
+    "arxiv_id": "2612.14598",
+    "github": "https://github.com/Senmo996/VistaSpec-official-code",
+    "abstract": "提出面向长程多模态智能体的无损免重训推测解码框架VistaSpec，解决轻量草稿器缓存随交互轮次累积导致的加速比衰减问题。通过轮次感知上下文压缩物理裁剪远端草稿缓存并消除旋转位置间隙，结合视觉门控特征矫正按目标注意力质量对低秩多层残差加权以重对齐漂移特征。在3种目标架构、7种草稿器与4项长程基准上保持精确贪心输出一致，较自回归解码最高加速5.79倍，较原生草稿器加速2.29~2.86倍。",
+    "tags": ["VLM", "无需训练"]
+  }
+]
