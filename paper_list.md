@@ -7336,3 +7336,26 @@
 
 - **VistaSpec: Preventing Speculative Decoding Degradation in Long-Horizon Multimodal Agents** `[VLM]` `[无需训练]` — [2612.14598](https://arxiv.org/abs/2612.14598) | [GitHub](https://github.com/Senmo996/VistaSpec-official-code)
   > 提出面向长程多模态智能体的无损免重训推测解码框架VistaSpec，解决轻量草稿器缓存随交互轮次累积导致的加速比衰减问题。通过轮次感知上下文压缩物理裁剪远端草稿缓存并消除旋转位置间隙，结合视觉门控特征矫正按目标注意力质量对低秩多层残差加权以重对齐漂移特征。在3种目标架构、7种草稿器与4项长程基准上保持精确贪心输出一致，较自回归解码最高加速5.79倍，较原生草稿器加速2.29~2.86倍。
+
+## 2026年12月15日
+
+- **CAMEL Framework: A Comprehensive Framework for Scaling Agent Systems and Applications** `[API]` — [2612.18082](https://arxiv.org/abs/2612.18082) | [GitHub](https://github.com/camel-ai/camel)
+  > 提出多智能体研究框架CAMEL，围绕可进化性、可扩展性、有状态性与代码即提示四大原则构建，提供即插即用模块化组件及面向自动编程智能体与人类开发者的接口，用于探索智能体数量、环境与进化维度的扩展规律。在30余项跨领域基准与应用上验证了其通用性与有效性，并以Apache-2.0协议开源，获超1.8万星标。
+
+- **CoGrow: Agentic Co-Evolution for Mastering Long-Horizon Tasks** `[RL]` `[API]` — [2612.18192](https://arxiv.org/abs/2612.18192) | [GitHub](https://github.com/PKU-VaLuE-Lab/CoGrow)
+  > 提出智能体协同进化框架CoGrow，解决长程任务中大模型规划器的技能分解与底层控制器能力不匹配的问题。规划器以可执行技能树组织任务并识别瓶颈，控制器依据技能指令通过在线PPO针对性训练；当局部学习停滞时则修正规划器技能树并协同再训练。在Minecraft、Craftax与RoboCasa上分别较最强基线提升9.3%、76.9%与21.4%。
+
+- **Cheap to Adapt, Easy to Attack: Shared Adversarial Vulnerabilities Across Typed Decision Models** `[VLM]` — [2612.16507](https://arxiv.org/abs/2612.16507) | [GitHub](https://github.com/Tauhmax/Sibling-Attack)
+  > 研究多模态决策模型的共享对抗脆弱性，提出兄弟攻击：在与私有目标模型同源微调的公开兄弟模型上生成图像扰动，无需查询目标即可实现迁移攻击。在6个留出目标上翻转55.9%原本正确的决策，接近白盒攻击的62.5%；结合公开模型库的对齐融合规则，将平均攻击成功率由12.9%~21.0%提升至27.3%~52.1%，并在Jev等商业API上验证，凸显谱系感知防御的必要性。
+
+- **Flux Learns to Write** `[VLM]` `[RL]` `[扩散模型]` — [2612.06439](https://arxiv.org/abs/2612.06439) | [GitHub](https://github.com/black-forest-labs/flux)
+  > 提出统一多模态理解与生成框架UniFlux，将预训练MM-DiT的文本流扩展用于长程连贯的多模态推理，同时保留图像生成先验。第一阶段以块级离散流匹配配合LoRA微调实现视觉理解，第二阶段设计跨模态强化学习目标X-GRPO，通过正门控乘性信用耦合文本与图像优势。在11项理解与生成基准上表现领先，32B版本MMMU达74.05，多图推理较基线最高提升逾30%。
+
+- **Thanks for Failing: Better Test-Time Search from Wrong Attempts** `[无需训练]` — [2612.21487](https://arxiv.org/abs/2612.21487) | [GitHub](https://github.com/facebookresearch/flex)
+  > 提出免训练测试时扩展算法FLEx，结合独立采样与顺序修正的优势：外推独立生成与基于失败轨迹顺序生成的token级Logit差异，既利用历史失败又避免推理陷入固定模式。在数学、代码与指令遵循6项基准及4B至235B的8个模型上，solve@8较独立采样平均提升3.3个百分点，较顺序采样提升11.5个百分点，且答案多样性更高，可直接增益后训练拒绝采样。
+
+- **ArtRL: Adaptively Rewriting Tasks Online for Agentic RL** `[RL]` — [2612.21970](https://arxiv.org/abs/2612.21970) | [GitHub](https://github.com/facebookresearch/ArtRL)
+  > 提出面向智能体强化学习的在线任务自适应改写范式ArtRL，由编程智能体读取rollout并动态改写任务指令、环境、参考解与验证器，解决固定任务随策略变强而失去学习信号的问题。通过轨迹引导改写、两级任务记忆、解耦验证与异步任务刷新实现零额外墙钟开销。仅用1235个种子任务且无需SFT，将Qwen3.5-9B在Terminal-Bench 2.1上由22.2%提升至40.2%，创下同规模开源SOTA。
+
+- **MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models** `[API]` — [2612.20369](https://arxiv.org/abs/2612.20369) | [GitHub](https://github.com/dengzhe-hou/Model-Space-Programming)
+  > 提出模型空间编程MSP，一种由编程智能体执行的基础模型零梯度修复范式，单个补丁即可联合修改模型权重与架构，或在证据不足时拒答，避免少样本微调带来的遗忘。在23项任务的MSP-Bench上，固定架构基线无法解决11项架构与联合修复任务，而前沿智能体通过率达84.8%，并将Uni-Mol手性识别AUROC由随机水平提升至0.87以上，揭示了模型输入与输出空间对可修复性的约束。
